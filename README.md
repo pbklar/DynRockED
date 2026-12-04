@@ -1,4 +1,5 @@
 # DynRockED
+Tools related to dynamical refinement using the pipeline PETS2 + JANA2020.
 
 <img src="docs/logo/dynrocked.png" alt="DynRockED logo" width="128" align="right">
 
