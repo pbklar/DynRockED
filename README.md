@@ -9,7 +9,7 @@ the loaded JANA job (and PETS2 jobs, reflection profiles and simulated rocking c
 
 ## Install
 ```
-pip install "dynrocked[gui] @ git+https://github.com/<user>/DynRockED.git"
+pip install "dynrocked[gui] @ git+https://github.com/pbklar/DynRockED.git"
 dynrocked-gui                  # the GUI
 dynrocked tools                # the command line tools
 ```
