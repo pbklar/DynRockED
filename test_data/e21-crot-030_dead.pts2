@@ -1,0 +1,616 @@
+#version of PETS that created this file
+version 2.2.20231221.0904                                               
+
+#List of tasks to be automaticaly performed after the start. options:
+# peak search, tilt axis, peak analysis, find cell, refine cell, process frames, reflection profile, frame geometry, finalize integration, generate 3d map, sections, check files, global indexing, set, quit, break, 
+autotask
+endautotask
+
+#wavelength in angstroms
+lambda    0.025100
+
+#image calibration in reciprocal angstroms/pixel
+aperpixel    0.006875
+
+#detector type. Options: default, asi. More to come...
+detector asi
+
+#Parameters allowing to calculate the sigma(count) on every pixel. The first is G*gamma (gain*cascade factor), the second is sigma**2 of the dark image.
+noiseparameters      4.2000      0.0000
+
+#experimental geometry. Options: continuous,precession,static
+geometry continuous
+
+#precession or integration (semi)angle. Must be zero for static geometry.
+phi  0.15000
+
+#angle between the positive horizontal axis on the image and the projection of the tilt axis on the image. Two keys define, if global search and local refinement should be performed.
+omega   -0.1680 0 1
+
+#angle between the positive main rotation axis and the x-y plane (perpendicular to the beam).Positive, if the angle between the axis and the beam is smaller than 90 degrees.The key defines, if delta shpould (1) or shoul not (0) be refined.
+delta    0.2330 1
+
+#size of the pixel in the 3D map of reciprocal space.
+pixelsize    0.0100
+
+#binning of the images after reading in. Should be an even number.
+bin  1
+
+#Diameter of integration circle of the reflections (pixels, unbinned)
+reflectionsize  7.0
+
+#maximum dstar (rec.angstroms) for integration
+dstarmax  1.800
+
+#maximum dstar (rec.angstroms) for peaksearch
+dstarmaxps  2.000
+
+#minimum dstar (rec.angstroms) for integration and peaksearch
+dstarmin  0.050
+
+#excluded region around the central beam. Obsolete, partly overlapping with dstarmin. Will be removed/replaced soon.
+centerradius  0.150
+
+#beamstop settings. beamstop no with no beamstop. "beamstop followed by a list of beamstop points, if beamstop is used.
+beamstop no
+
+#list of coordinates of bad pixels. These pixels are ignored and their value  is interpolated from the values of the neighboring pixels.
+badpixels
+   359    32   164    55   285    57   414    60   125    69   315    71   459    74   510    74   410    76   324    77
+   273    81   254    89    58    94   282   105   297   105    73   110   502   110   272   117   259   124    41   129
+   151   130   393   131   406   138   235   139   372   161   170   163   318   167    72   168    41   172   240   173
+   242   186   343   186   102   202    70   206   135   209   423   209   163   218   208   226   328   235     1   239
+   146   240   219   241   272   244   265   254   334   269   494   270   182   271   184   281    48   282   296   283
+   106   302   193   305   120   307   116   308   320   311    43   313    88   314   280   326   458   326   183   328
+   132   334   139   335   144   336   455   336   188   339    42   340   174   340   188   340   162   344   182   344
+   244   346   124   350   170   350   152   352   333   352   154   354   160   356   166   356   297   362   165   363
+   124   367   152   370   384   372   188   373   182   374   127   377   182   379   340   393    43   398   352   400
+    61   410   159   411   449   411   259   419   178   423   154   425   309   431   227   432   354   433   488   434
+   315   437   279   441    83   444   447   444   128   445   152   449   451   452   500   457   305   461   197   468
+   479   474   218   484   314   484   332   488   123   494   342   503   108   505   241   509   114   510   472   512
+   263   513   279   513
+endbadpixels
+
+avoidicerings no
+
+#list of ice ring diameters. Peaks in the vicinity of these rings are ignored, if avoidicerings is yes.
+icerings
+ 0.2735
+ 0.4446
+endicerings
+
+#Peak search mode - auto (default) = find automatically, manual = click in the picture to add or remove found peaks.
+peaksearchmode auto
+
+#Intensity/sigma for peak search and for the calculation of the camel plot
+i/sigma    5.00   10.00
+
+#center of the diffraction pattern. Options: AUTO=find center automatically; two numbers x y - position of the pattern center on the first frame in pixels.
+center AUTO
+
+#Mode of center determination. centralbeam = use central beam, friedelpairs = use friedel pairs, useold = take whatever was previously set. Optional second argument: always accept center? (0/1). Applied only to Friedel pairs.
+centermode centralbeam 1
+
+#Constant background to be subtracted from all images after reading in. May be negative if needed. Second optional argument is the factor that multiplies the raw image at reading
+background       0    1.000000
+
+#Method for background subtraction. median = median filter (default, the best), average = average in concentric circles, fft = background by Gaussian smearing. Median should be used in normal circumstances.
+backgroundmethod median
+
+#Peak analysis options: estimate cluster limits automatically (0) or use preset values (1), process automatically (1) or wait for confirmation (0), xyz cluster limit (in pixels), 3D cluster limit (in rec. Angstroms).
+peakanalysis 0 0    2.6895    0.0028
+
+#Minimum number of points in a cluster (used during peak analysis).
+minclusterpoints   2
+
+#Algorithm for automatic cell determination. diffspace = new algorithm using difference space clustering, triplets = old "jana-style" algorithm.
+indexingmode diffspace
+
+#Parameters for cell determination: indexing tolerance (rec. A), relative length tolerance (%), angular tolerance (deg.), maximum Sg for indexing (distortions only).
+indexingparameters  0.0100  0.6000  3.0000  1.0000
+
+#maximum satellite index used in integration. (Applies only to modulated structures.)
+maxindex  2
+
+#Algorithm for cell refinement. cellandub = refinement from 3D peak coordinates (standard), cellfromd = refinement against lengths of the diffraction vectors, cellanddistort = cell from 2D peak positions plus, optionally, distortion parameters.
+cellrefinemode cellanddistort
+
+#Parameters for cell refinement: crystal system index, key to refine cell in cellanddistort (0/1), key to refine distortions in cellanddistort (0/1).
+cellrefineparameters  4 1 1
+
+#Cell reference to be used in cell refinement. 7th parameter says if lattice scaling is allowed (0/1).
+referencecell    10.00000    10.00000    10.00000    90.00000    90.00000    90.00000 0
+
+#Method for peak intensity determination: profilesum or profilefit
+intensitymethod profilefit
+
+#If yes, integration circle will be shifted to maximum intensity during intensity extraction. Useful for distorted data, dangerous for dense patterns.
+adjustreflbox yes
+
+#Limit between inner and outer shell for the calculation of average I/sigma (shown in the plot made during integration + in the file .framestats).
+resshellfraction  0.5000
+
+#Above this number the pixel is considered saturated.
+saturationlimit   64000
+
+#If yes, reflections containing saturated pixels are not written in the output reflection list.
+skipsaturated no
+
+#minimum distance from rotation axis in reciprocal angstroms.
+minrotaxisdist  0.0250
+
+#minimum reflection partiality in percentage.
+minreflpartiality   0.0
+
+#Shape of the reflection profile. gaussian, pv (pseudovoigt: RCwidth Lorentzian, mosaicity Gaussian), lorentzian
+rcshape pv
+
+#Integration settings: first the mode: fit, integrate, bestpattern or maximum. Second: framescaling (0 = no scaling/1 = optimize against reflection profile/2 = optimize against Rint). Third: Laue class number for frame scaling. Fourth: range for frame scale restraints. Fifth: weight of the frame scale restraint.
+integrationmode fit 1  5  3  1.000
+
+#parameters of the profile - rocking curve width (rec. angstroms), mosaicity(deg.), minimum number of measurements per reflection, range of integration (as a multiple of the sigma of reflection profile).
+integrationparams  0.0003  0.0000  1  1.00
+
+#If yes, kinematical intensity integration will be performed in Finalize Integration.
+intkinematical yes
+
+#If yes, dynamical intensity integration will be performed in Finalize Integration.
+intdynamical yes
+
+#If yes, dynamical intensities for dynamical refinement are divided by the frame scales (= corrected like the kinematical intensities.
+dynamicalscales no
+
+#Error model parameters. The first is s_fac, the second s_b, the third s_add.sigma^2=s_fac^2*(sigmacnt^2+s_b^2*int+s_add^2*int**2, with int the maximum intensity of symmetry related reflections. Then the refinement flag (1= refine error model).
+errormodel    1.3541    0.0006    0.1172 1
+
+#Outlier thresholds. First: threshold for outliers in symmetry averaging. Second: threshold for profile fitting.
+outliers      1.50   1000.00
+
+#Keys of the camel refinement. 1=apply, 0= don't apply: refine RC width, refine mosaicity, refine precession angle. Automatic/User defined camel plot step (0/1), camel plot step.
+refinecamelparams 1 1 0 0  0.0006
+
+#Keys of the orientation optimization. 1=apply, 0= don't apply: opt. of tilt angles, opt. of frame centers, RC width, mosaicity, frame-by-frame distortions (binary code - 1st bit magnification, second elliptical, third parabolic), transfer average distortions to global distortions. Last key selects integrated intensities (=1) or uniform (=2).
+orientationparams 1 0 0 0 -3 0 1
+
+#An exponent applied to experimental and simulated counts in orientation refinement. Typically <1 to suppress overweighting of the strong reflections in the fit.
+simulationpower   0.500
+
+#Keys for interpolation of orientation optimization values. First: mode of interpolation (0 = none,1 = polynomial, 2 = moving average). Second: order (polynomial order for poly fit, half-range formoving average). Third: level for outlier rejection (in sigma.
+interpolationparams  1  5        0.00
+
+#If yes, center of distortions is assumed to be a constant offset from the center of the diffraction pattern. Otherwise constant coordinates of the distortion centers are assumed.
+distcenterasoffset yes
+
+#Units in which distortions are displayed and stored. pixels or percent.
+distortunits percent
+
+#Distortion parameters.
+distortions
+      1.2190    -18.7666      0.0000      0.0000
+    0.000000    0.000000    0.215948    0.000000
+    0.000000    0.000000    0.000000    0.000000
+    0.060000    0.000000    0.000000   55.000000
+    0.000000    0.000000    0.444281    0.000000
+    0.000000    0.000000    0.000000  -90.000000
+    0.060000    0.000000    0.000000   10.000000
+    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000
+enddistortions
+
+#Refinement keys for the distortion parameters.
+distortionskeys
+  1  1  0  0
+  0  0  1  0
+  0  0  0  0
+  0  0  0  0
+  0  0  1  0
+  0  0  0  0
+  0  0  0  0
+  0  0  0  0  0  0
+enddistortionskeys
+
+#Format of the 3D map of reciprocal space. May be xplor, ccp4 or hdf5. Second argument: apply symmetry in the reconstruction?
+mapformat xplor no
+
+Sections of reciprocal space. Each line contains name, first vector (3 coords), second vector (3 coords) and origin (3 coords).
+reconstruction
+endreconstruction
+
+#Parameters for the sections of rec. space. Pixel size (rec. angstroms) and thickness of the summed region perpendicular to the section. Switch to apply symmetry in the reconstructions.
+reconstructionparams    0.0070    0.0140 0
+
+#If yes, background subtraction is done in reciprocal space reconstructions. If no, raw images are used.First argument: 2D reconstructions (rec. space sections), 2nd argument: 3D map reconstruction
+removebackground yes yes
+
+#Settings for global orientation search by template matching. Three reals: step between templates (deg.), max resolution of templates (rec.A), maximum deviation from the original orientation. Then a switch to use reference cell (1) or current orientation matrix (0).Finally a switch to perform or not fine refinements of the result (0/1).
+serialed 2.000 1.000   180.00 0 0
+
+#Virtual frames - first the number of summed frames, second the step between frames, third 1 to sum all intensities,  only intensities on the virtual frame, -1 - decide based on geometry; fourth: determine the first and second number automatically
+virtualframes   9   6  -1 1
+
+# Order of items in each line of the image list
+imagelistheader imgname alpha beta domega alphaorig betaorig domegaorig xcenter ycenter intscale diffbfac magcorr elliamp elliph paraamp paraph useforcalc dataset
+
+#List of images
+imagelist
+"dp-crot/001.tif"  -58.9388    0.1079   -0.0586  -59.8500    0.0000    0.0000  255.2233  254.0434    0.5966    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/002.tif"  -58.6457    0.1053   -0.0589  -59.5500    0.0000    0.0000  255.1733  253.9685    0.5913    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/003.tif"  -58.3526    0.1027   -0.0592  -59.2500    0.0000    0.0000  255.1213  253.8892    0.5892    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/004.tif"  -58.0595    0.1002   -0.0595  -58.9500    0.0000    0.0000  255.0954  253.8410    0.5985    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/005.tif"  -57.7664    0.0977   -0.0597  -58.6500    0.0000    0.0000  255.1060  253.8841    0.6097    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/006.tif"  -57.4733    0.0952   -0.0599  -58.3500    0.0000    0.0000  255.0917  253.9023    0.6032    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/007.tif"  -57.1803    0.0927   -0.0601  -58.0500    0.0000    0.0000  255.0579  253.9064    0.6069    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/008.tif"  -56.8872    0.0903   -0.0603  -57.7500    0.0000    0.0000  255.0741  253.9098    0.6197    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/009.tif"  -56.5942    0.0878   -0.0605  -57.4500    0.0000    0.0000  255.0620  253.9292    0.6111    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/010.tif"  -56.3011    0.0854   -0.0606  -57.1500    0.0000    0.0000  255.0889  253.9462    0.6287    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/011.tif"  -56.0081    0.0830   -0.0607  -56.8500    0.0000    0.0000  255.0983  253.9775    0.6263    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/012.tif"  -55.7151    0.0806   -0.0608  -56.5500    0.0000    0.0000  255.0819  253.9757    0.6336    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/013.tif"  -55.4221    0.0782   -0.0609  -56.2500    0.0000    0.0000  255.0599  253.9875    0.6516    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/014.tif"  -55.1290    0.0759   -0.0609  -55.9500    0.0000    0.0000  255.0966  253.9887    0.6870    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/015.tif"  -54.8360    0.0735   -0.0609  -55.6500    0.0000    0.0000  255.1292  254.0367    0.7048    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/016.tif"  -54.5430    0.0712   -0.0610  -55.3500    0.0000    0.0000  255.0923  254.1687    0.7247    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/017.tif"  -54.2500    0.0689   -0.0609  -55.0500    0.0000    0.0000  255.1095  254.1633    0.7381    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/018.tif"  -53.9570    0.0666   -0.0609  -54.7500    0.0000    0.0000  255.1284  254.2047    0.7525    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/019.tif"  -53.6640    0.0643   -0.0609  -54.4500    0.0000    0.0000  255.1292  254.2184    0.7718    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/020.tif"  -53.3710    0.0621   -0.0608  -54.1500    0.0000    0.0000  255.1517  254.2120    0.7890    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/021.tif"  -53.0781    0.0598   -0.0607  -53.8500    0.0000    0.0000  255.0893  254.2622    0.7849    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/022.tif"  -52.7851    0.0576   -0.0606  -53.5500    0.0000    0.0000  255.1418  254.2612    0.7966    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/023.tif"  -52.4921    0.0554   -0.0605  -53.2500    0.0000    0.0000  255.1266  254.2676    0.8127    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/024.tif"  -52.1991    0.0532   -0.0604  -52.9500    0.0000    0.0000  255.1277  254.2889    0.8120    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/025.tif"  -51.9061    0.0510   -0.0602  -52.6500    0.0000    0.0000  255.1207  254.3004    0.8037    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/026.tif"  -51.6131    0.0488   -0.0600  -52.3500    0.0000    0.0000  255.1426  254.3299    0.8292    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/027.tif"  -51.3201    0.0467   -0.0598  -52.0500    0.0000    0.0000  255.1470  254.3300    0.8449    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/028.tif"  -51.0271    0.0445   -0.0596  -51.7500    0.0000    0.0000  255.1189  254.3634    0.8372    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/029.tif"  -50.7341    0.0424   -0.0594  -51.4500    0.0000    0.0000  255.1477  254.3849    0.8425    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/030.tif"  -50.4410    0.0403   -0.0592  -51.1500    0.0000    0.0000  255.1417  254.3733    0.8377    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/031.tif"  -50.1480    0.0382   -0.0590  -50.8500    0.0000    0.0000  255.1565  254.4166    0.8432    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/032.tif"  -49.8550    0.0361   -0.0587  -50.5500    0.0000    0.0000  255.3256  254.5882    0.8291    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/033.tif"  -49.5619    0.0340   -0.0584  -50.2500    0.0000    0.0000  255.1771  254.4543    0.8767    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/034.tif"  -49.2689    0.0319   -0.0581  -49.9500    0.0000    0.0000  255.3087  254.6001    0.8775    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/035.tif"  -48.9759    0.0299   -0.0578  -49.6500    0.0000    0.0000  255.1816  254.4700    0.8950    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/036.tif"  -48.6828    0.0278   -0.0575  -49.3500    0.0000    0.0000  255.2106  254.4906    0.8870    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/037.tif"  -48.3897    0.0258   -0.0572  -49.0500    0.0000    0.0000  255.2028  254.5215    0.9164    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/038.tif"  -48.0966    0.0238   -0.0569  -48.7500    0.0000    0.0000  255.1849  254.5092    0.9142    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/039.tif"  -47.8036    0.0218   -0.0565  -48.4500    0.0000    0.0000  255.2108  254.5282    0.9229    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/040.tif"  -47.5105    0.0198   -0.0562  -48.1500    0.0000    0.0000  255.2154  254.5361    0.9332    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/041.tif"  -47.2174    0.0178   -0.0558  -47.8500    0.0000    0.0000  255.2287  254.5479    0.9321    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/042.tif"  -46.9242    0.0158   -0.0554  -47.5500    0.0000    0.0000  255.2292  254.5719    0.9341    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/043.tif"  -46.6311    0.0139   -0.0550  -47.2500    0.0000    0.0000  255.2233  254.5648    0.9351    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/044.tif"  -46.3380    0.0119   -0.0546  -46.9500    0.0000    0.0000  255.2441  254.5943    0.9366    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/045.tif"  -46.0448    0.0100   -0.0542  -46.6500    0.0000    0.0000  255.2501  254.6452    0.9464    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/046.tif"  -45.7516    0.0081   -0.0538  -46.3500    0.0000    0.0000  255.2597  254.6015    0.9538    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/047.tif"  -45.4584    0.0062   -0.0533  -46.0500    0.0000    0.0000  255.2470  254.6493    0.9642    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/048.tif"  -45.1652    0.0043   -0.0529  -45.7500    0.0000    0.0000  255.2578  254.6837    0.9778    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/049.tif"  -44.8720    0.0024   -0.0524  -45.4500    0.0000    0.0000  255.2617  254.6733    0.9724    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/050.tif"  -44.5788    0.0005   -0.0520  -45.1500    0.0000    0.0000  255.2720  254.6789    0.9673    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/051.tif"  -44.2855   -0.0014   -0.0515  -44.8500    0.0000    0.0000  255.2589  254.7272    0.9667    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/052.tif"  -43.9923   -0.0032   -0.0510  -44.5500    0.0000    0.0000  255.2983  254.6642    0.9206    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/053.tif"  -43.6990   -0.0051   -0.0505  -44.2500    0.0000    0.0000  255.2527  254.7804    0.9480    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/054.tif"  -43.4057   -0.0069   -0.0500  -43.9500    0.0000    0.0000  255.2943  254.7019    0.9498    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/055.tif"  -43.1124   -0.0087   -0.0495  -43.6500    0.0000    0.0000  255.2424  254.7978    0.9441    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/056.tif"  -42.8191   -0.0105   -0.0490  -43.3500    0.0000    0.0000  255.2994  254.7741    0.9732    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/057.tif"  -42.5257   -0.0123   -0.0485  -43.0500    0.0000    0.0000  255.3282  254.7706    0.9497    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/058.tif"  -42.2323   -0.0141   -0.0480  -42.7500    0.0000    0.0000  255.2732  254.8405    0.9602    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/059.tif"  -41.9389   -0.0159   -0.0474  -42.4500    0.0000    0.0000  255.3674  254.8221    1.0299    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/060.tif"  -41.6455   -0.0177   -0.0469  -42.1500    0.0000    0.0000  255.3887  254.8187    1.0278    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/061.tif"  -41.3521   -0.0194   -0.0463  -41.8500    0.0000    0.0000  255.3852  254.8502    1.0298    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/062.tif"  -41.0586   -0.0212   -0.0458  -41.5500    0.0000    0.0000  255.3710  254.8870    1.0530    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/063.tif"  -40.7652   -0.0229   -0.0452  -41.2500    0.0000    0.0000  255.4214  254.8520    1.0499    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/064.tif"  -40.4717   -0.0246   -0.0447  -40.9500    0.0000    0.0000  255.4176  254.8551    1.0631    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/065.tif"  -40.1782   -0.0264   -0.0441  -40.6500    0.0000    0.0000  255.3947  254.8939    1.0573    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/066.tif"  -39.8846   -0.0281   -0.0435  -40.3500    0.0000    0.0000  255.4180  254.9300    1.0693    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/067.tif"  -39.5911   -0.0298   -0.0430  -40.0500    0.0000    0.0000  255.3533  254.9203    1.0702    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/068.tif"  -39.2975   -0.0315   -0.0424  -39.7500    0.0000    0.0000  255.4050  254.9270    1.0581    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/069.tif"  -39.0039   -0.0331   -0.0418  -39.4500    0.0000    0.0000  255.4507  254.9527    1.0234    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/070.tif"  -38.7102   -0.0348   -0.0412  -39.1500    0.0000    0.0000  255.3469  254.9996    1.0261    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/071.tif"  -38.4166   -0.0365   -0.0406  -38.8500    0.0000    0.0000  255.4362  255.0014    1.0559    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/072.tif"  -38.1229   -0.0381   -0.0400  -38.5500    0.0000    0.0000  255.4266  255.0967    1.0296    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/073.tif"  -37.8292   -0.0397   -0.0394  -38.2500    0.0000    0.0000  255.3619  255.1919    1.0920    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/074.tif"  -37.5355   -0.0414   -0.0388  -37.9500    0.0000    0.0000  255.3612  255.1677    1.0570    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/075.tif"  -37.2417   -0.0430   -0.0382  -37.6500    0.0000    0.0000  255.4097  255.1848    1.0786    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/076.tif"  -36.9479   -0.0446   -0.0376  -37.3500    0.0000    0.0000  255.4041  255.1817    1.0775    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/077.tif"  -36.6541   -0.0462   -0.0369  -37.0500    0.0000    0.0000  255.4363  255.1611    1.0789    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/078.tif"  -36.3603   -0.0478   -0.0363  -36.7500    0.0000    0.0000  255.3469  255.2347    1.0519    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/079.tif"  -36.0664   -0.0494   -0.0357  -36.4500    0.0000    0.0000  255.4094  255.2292    1.0764    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/080.tif"  -35.7725   -0.0509   -0.0351  -36.1500    0.0000    0.0000  255.3911  255.2633    1.0771    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/081.tif"  -35.4786   -0.0525   -0.0345  -35.8500    0.0000    0.0000  255.3898  255.2366    1.0790    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/082.tif"  -35.1847   -0.0540   -0.0338  -35.5500    0.0000    0.0000  255.4262  255.2151    1.0738    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/083.tif"  -34.8907   -0.0556   -0.0332  -35.2500    0.0000    0.0000  255.3836  255.3025    1.0863    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/084.tif"  -34.5967   -0.0571   -0.0326  -34.9500    0.0000    0.0000  255.3667  255.2594    1.0897    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/085.tif"  -34.3026   -0.0586   -0.0319  -34.6500    0.0000    0.0000  255.4162  255.2961    1.1131    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/086.tif"  -34.0086   -0.0601   -0.0313  -34.3500    0.0000    0.0000  255.4063  255.3081    1.1190    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/087.tif"  -33.7145   -0.0616   -0.0307  -34.0500    0.0000    0.0000  255.3415  255.2883    1.0984    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/088.tif"  -33.4204   -0.0631   -0.0300  -33.7500    0.0000    0.0000  255.4052  255.3078    1.1476    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/089.tif"  -33.1262   -0.0646   -0.0294  -33.4500    0.0000    0.0000  255.4916  255.3785    1.1463    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/090.tif"  -32.8320   -0.0661   -0.0287  -33.1500    0.0000    0.0000  255.3752  255.3557    1.1298    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/091.tif"  -32.5378   -0.0675   -0.0281  -32.8500    0.0000    0.0000  255.3845  255.3504    1.1451    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/092.tif"  -32.2436   -0.0690   -0.0275  -32.5500    0.0000    0.0000  255.3832  255.3696    1.1279    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/093.tif"  -31.9493   -0.0704   -0.0268  -32.2500    0.0000    0.0000  255.4324  255.4070    1.1502    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/094.tif"  -31.6550   -0.0718   -0.0262  -31.9500    0.0000    0.0000  255.3481  255.3894    1.1525    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/095.tif"  -31.3607   -0.0732   -0.0255  -31.6500    0.0000    0.0000  255.4033  255.4067    1.1400    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/096.tif"  -31.0663   -0.0746   -0.0249  -31.3500    0.0000    0.0000  255.4031  255.4421    1.1329    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/097.tif"  -30.7719   -0.0760   -0.0243  -31.0500    0.0000    0.0000  255.3763  255.4318    1.1291    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/098.tif"  -30.4775   -0.0774   -0.0236  -30.7500    0.0000    0.0000  255.4421  255.5001    1.1140    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/099.tif"  -30.1830   -0.0788   -0.0230  -30.4500    0.0000    0.0000  255.5291  255.4697    1.1184    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/100.tif"  -29.8885   -0.0802   -0.0224  -30.1500    0.0000    0.0000  255.4256  255.5112    1.1356    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/101.tif"  -29.5940   -0.0815   -0.0217  -29.8500    0.0000    0.0000  255.2590  255.5880    1.0904    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/102.tif"  -29.2995   -0.0829   -0.0211  -29.5500    0.0000    0.0000  255.3070  255.5525    1.1060    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/103.tif"  -29.0049   -0.0842   -0.0204  -29.2500    0.0000    0.0000  255.4554  255.5267    1.1062    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/104.tif"  -28.7102   -0.0855   -0.0198  -28.9500    0.0000    0.0000  255.3539  255.5986    1.0887    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/105.tif"  -28.4156   -0.0868   -0.0192  -28.6500    0.0000    0.0000  255.4033  255.5421    1.0943    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/106.tif"  -28.1209   -0.0881   -0.0186  -28.3500    0.0000    0.0000  255.4537  255.5937    1.0665    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/107.tif"  -27.8262   -0.0894   -0.0179  -28.0500    0.0000    0.0000  255.4174  255.6355    1.0745    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/108.tif"  -27.5314   -0.0907   -0.0173  -27.7500    0.0000    0.0000  255.4488  255.5829    1.0481    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/109.tif"  -27.2366   -0.0920   -0.0167  -27.4500    0.0000    0.0000  255.4747  255.6283    1.0848    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/110.tif"  -26.9418   -0.0932   -0.0161  -27.1500    0.0000    0.0000  255.4084  255.6251    1.1249    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/111.tif"  -26.6469   -0.0945   -0.0154  -26.8500    0.0000    0.0000  255.3641  255.6694    1.0794    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/112.tif"  -26.3520   -0.0957   -0.0148  -26.5500    0.0000    0.0000  255.3975  255.7071    1.1127    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/113.tif"  -26.0571   -0.0969   -0.0142  -26.2500    0.0000    0.0000  255.4420  255.7100    1.1393    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/114.tif"  -25.7621   -0.0981   -0.0136  -25.9500    0.0000    0.0000  255.4240  255.6729    1.1389    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/115.tif"  -25.4671   -0.0993   -0.0130  -25.6500    0.0000    0.0000  255.4246  255.6779    1.1403    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/116.tif"  -25.1721   -0.1005   -0.0124  -25.3500    0.0000    0.0000  255.5022  255.7377    1.1363    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/117.tif"  -24.8770   -0.1017   -0.0118  -25.0500    0.0000    0.0000  255.4193  255.6794    1.1360    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/118.tif"  -24.5819   -0.1029   -0.0112  -24.7500    0.0000    0.0000  255.4546  255.7144    1.1483    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/119.tif"  -24.2868   -0.1040   -0.0106  -24.4500    0.0000    0.0000  255.4625  255.6866    1.1430    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/120.tif"  -23.9916   -0.1052   -0.0100  -24.1500    0.0000    0.0000  255.4551  255.7915    1.1296    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/121.tif"  -23.6964   -0.1063   -0.0094  -23.8500    0.0000    0.0000  255.4479  255.7341    1.1484    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/122.tif"  -23.4011   -0.1074   -0.0088  -23.5500    0.0000    0.0000  255.4435  255.7266    1.1535    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/123.tif"  -23.1058   -0.1085   -0.0082  -23.2500    0.0000    0.0000  255.4659  255.7905    1.1728    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/124.tif"  -22.8105   -0.1096   -0.0077  -22.9500    0.0000    0.0000  255.4678  255.7581    1.1767    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/125.tif"  -22.5152   -0.1107   -0.0071  -22.6500    0.0000    0.0000  255.5097  255.7804    1.1644    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/126.tif"  -22.2198   -0.1118   -0.0065  -22.3500    0.0000    0.0000  255.4700  255.8036    1.1843    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/127.tif"  -21.9243   -0.1128   -0.0059  -22.0500    0.0000    0.0000  255.4641  255.8024    1.2027    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/128.tif"  -21.6289   -0.1139   -0.0054  -21.7500    0.0000    0.0000  255.5512  255.8561    1.1834    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/129.tif"  -21.3334   -0.1149   -0.0048  -21.4500    0.0000    0.0000  255.5117  255.8377    1.2017    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/130.tif"  -21.0378   -0.1159   -0.0043  -21.1500    0.0000    0.0000  255.5275  255.8793    1.1937    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/131.tif"  -20.7422   -0.1169   -0.0037  -20.8500    0.0000    0.0000  255.5139  255.8395    1.1956    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/132.tif"  -20.4466   -0.1179   -0.0032  -20.5500    0.0000    0.0000  255.5382  255.8241    1.1922    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/133.tif"  -20.1510   -0.1189   -0.0026  -20.2500    0.0000    0.0000  255.6369  255.8979    1.1861    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/134.tif"  -19.8553   -0.1198   -0.0021  -19.9500    0.0000    0.0000  255.5751  255.9257    1.1327    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/135.tif"  -19.5596   -0.1208   -0.0016  -19.6500    0.0000    0.0000  255.4623  255.9255    1.1218    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/136.tif"  -19.2638   -0.1217   -0.0010  -19.3500    0.0000    0.0000  255.5743  255.9957    1.1337    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/137.tif"  -18.9680   -0.1227   -0.0005  -19.0500    0.0000    0.0000  255.4746  256.0380    1.1495    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/138.tif"  -18.6722   -0.1236    0.0000  -18.7500    0.0000    0.0000  255.5055  256.1789    1.1572    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/139.tif"  -18.3763   -0.1245    0.0005  -18.4500    0.0000    0.0000  255.5282  256.1258    1.1671    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/140.tif"  -18.0804   -0.1254    0.0010  -18.1500    0.0000    0.0000  255.5460  256.1606    1.1953    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/141.tif"  -17.7845   -0.1262    0.0015  -17.8500    0.0000    0.0000  255.5134  256.1152    1.1900    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/142.tif"  -17.4885   -0.1271    0.0020  -17.5500    0.0000    0.0000  255.5036  256.1822    1.1757    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/143.tif"  -17.1924   -0.1279    0.0025  -17.2500    0.0000    0.0000  255.6016  256.1807    1.2062    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/144.tif"  -16.8964   -0.1288    0.0030  -16.9500    0.0000    0.0000  255.5966  256.1526    1.2106    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/145.tif"  -16.6003   -0.1296    0.0035  -16.6500    0.0000    0.0000  255.5538  256.2216    1.2157    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/146.tif"  -16.3042   -0.1304    0.0039  -16.3500    0.0000    0.0000  255.6028  256.1239    1.2250    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/147.tif"  -16.0080   -0.1312    0.0044  -16.0500    0.0000    0.0000  255.5742  256.2310    1.2368    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/148.tif"  -15.7118   -0.1319    0.0049  -15.7500    0.0000    0.0000  255.6417  256.2171    1.2395    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/149.tif"  -15.4156   -0.1327    0.0053  -15.4500    0.0000    0.0000  255.6194  256.1822    1.2538    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/150.tif"  -15.1193   -0.1334    0.0058  -15.1500    0.0000    0.0000  255.7225  256.2297    1.2589    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/151.tif"  -14.8230   -0.1342    0.0062  -14.8500    0.0000    0.0000  255.5647  256.2363    1.2797    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/152.tif"  -14.5266   -0.1349    0.0067  -14.5500    0.0000    0.0000  255.5080  256.2354    1.1989    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/153.tif"  -14.2302   -0.1356    0.0071  -14.2500    0.0000    0.0000  255.4998  256.2581    1.2330    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/154.tif"  -13.9338   -0.1362    0.0075  -13.9500    0.0000    0.0000  255.5385  256.2176    1.2076    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/155.tif"  -13.6373   -0.1369    0.0079  -13.6500    0.0000    0.0000  255.6043  256.3087    1.1957    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/156.tif"  -13.3408   -0.1376    0.0084  -13.3500    0.0000    0.0000  255.5512  256.2413    1.1797    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/157.tif"  -13.0443   -0.1382    0.0088  -13.0500    0.0000    0.0000  255.5652  256.2864    1.1689    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/158.tif"  -12.7477   -0.1388    0.0092  -12.7500    0.0000    0.0000  255.5314  256.2761    1.1554    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/159.tif"  -12.4511   -0.1394    0.0095  -12.4500    0.0000    0.0000  255.5871  256.2299    1.1463    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/160.tif"  -12.1544   -0.1400    0.0099  -12.1500    0.0000    0.0000  255.6316  256.3381    1.0893    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/161.tif"  -11.8578   -0.1406    0.0103  -11.8500    0.0000    0.0000  255.6232  256.3105    1.1070    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/162.tif"  -11.5610   -0.1411    0.0107  -11.5500    0.0000    0.0000  255.6453  256.3154    1.1142    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/163.tif"  -11.2643   -0.1417    0.0110  -11.2500    0.0000    0.0000  255.6564  256.3284    1.1101    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/164.tif"  -10.9675   -0.1422    0.0114  -10.9500    0.0000    0.0000  255.7098  256.2840    1.0899    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/165.tif"  -10.6707   -0.1427    0.0118  -10.6500    0.0000    0.0000  255.5990  256.3464    1.1176    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/166.tif"  -10.3738   -0.1432    0.0121  -10.3500    0.0000    0.0000  255.7996  256.4076    1.1267    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/167.tif"  -10.0769   -0.1437    0.0124  -10.0500    0.0000    0.0000  255.6618  256.3109    1.1778    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/168.tif"   -9.7800   -0.1441    0.0128   -9.7500    0.0000    0.0000  255.7717  256.4044    1.2283    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/169.tif"   -9.4830   -0.1446    0.0131   -9.4500    0.0000    0.0000  255.7053  256.3671    1.2001    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/170.tif"   -9.1860   -0.1450    0.0134   -9.1500    0.0000    0.0000  255.6827  256.3714    1.2318    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/171.tif"   -8.8889   -0.1454    0.0137   -8.8500    0.0000    0.0000  255.6727  256.3279    1.2080    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/172.tif"   -8.5918   -0.1458    0.0140   -8.5500    0.0000    0.0000  255.6508  256.4047    1.2426    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/173.tif"   -8.2947   -0.1461    0.0143   -8.2500    0.0000    0.0000  255.7245  256.3634    1.2380    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/174.tif"   -7.9976   -0.1465    0.0146   -7.9500    0.0000    0.0000  255.6826  256.4641    1.2514    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/175.tif"   -7.7004   -0.1468    0.0149   -7.6500    0.0000    0.0000  255.6583  256.3800    1.2574    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/176.tif"   -7.4032   -0.1471    0.0151   -7.3500    0.0000    0.0000  255.7417  256.3952    1.2308    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/177.tif"   -7.1059   -0.1474    0.0154   -7.0500    0.0000    0.0000  255.6593  256.4514    1.2482    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/178.tif"   -6.8086   -0.1477    0.0156   -6.7500    0.0000    0.0000  255.6989  256.3834    1.2569    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/179.tif"   -6.5113   -0.1480    0.0159   -6.4500    0.0000    0.0000  255.6874  256.4179    1.2492    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/180.tif"   -6.2139   -0.1482    0.0161   -6.1500    0.0000    0.0000  255.7293  256.4302    1.2282    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/181.tif"   -5.9165   -0.1484    0.0164   -5.8500    0.0000    0.0000  255.6742  256.4543    1.2196    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/182.tif"   -5.6191   -0.1486    0.0166   -5.5500    0.0000    0.0000  255.7760  256.4112    1.1799    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/183.tif"   -5.3216   -0.1488    0.0168   -5.2500    0.0000    0.0000  255.7259  256.4615    1.2132    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/184.tif"   -5.0241   -0.1490    0.0170   -4.9500    0.0000    0.0000  255.7191  256.4615    1.2191    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/185.tif"   -4.7266   -0.1492    0.0172   -4.6500    0.0000    0.0000  255.7027  256.4399    1.2125    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/186.tif"   -4.4290   -0.1493    0.0174   -4.3500    0.0000    0.0000  255.7219  256.4435    1.2190    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/187.tif"   -4.1314   -0.1494    0.0176   -4.0500    0.0000    0.0000  255.7269  256.4653    1.2090    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/188.tif"   -3.8338   -0.1495    0.0177   -3.7500    0.0000    0.0000  255.6740  256.4534    1.2092    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/189.tif"   -3.5361   -0.1496    0.0179   -3.4500    0.0000    0.0000  255.7821  256.5077    1.2087    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/190.tif"   -3.2384   -0.1496    0.0180   -3.1500    0.0000    0.0000  255.7340  256.4604    1.2190    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/191.tif"   -2.9407   -0.1497    0.0182   -2.8500    0.0000    0.0000  255.8112  256.5263    1.2171    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/192.tif"   -2.6429   -0.1497    0.0183   -2.5500    0.0000    0.0000  255.7810  256.4463    1.2182    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/193.tif"   -2.3451   -0.1497    0.0184   -2.2500    0.0000    0.0000  255.7851  256.5185    1.2217    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/194.tif"   -2.0473   -0.1496    0.0186   -1.9500    0.0000    0.0000  255.7450  256.5680    1.2267    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/195.tif"   -1.7494   -0.1496    0.0187   -1.6500    0.0000    0.0000  255.7423  256.4570    1.2519    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/196.tif"   -1.4515   -0.1495    0.0188   -1.3500    0.0000    0.0000  255.8011  256.5229    1.2568    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/197.tif"   -1.1536   -0.1495    0.0189   -1.0500    0.0000    0.0000  255.8263  256.4861    1.2520    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/198.tif"   -0.8556   -0.1494    0.0189   -0.7500    0.0000    0.0000  255.6852  256.5887    1.3462    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/199.tif"   -0.5576   -0.1492    0.0190   -0.4500    0.0000    0.0000  255.8361  256.4699    1.3867    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/200.tif"   -0.2596   -0.1491    0.0191   -0.1500    0.0000    0.0000  255.7263  256.5728    1.3031    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/201.tif"    0.0385   -0.1489    0.0191    0.1500    0.0000    0.0000  255.7370  256.5639    1.3102    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/202.tif"    0.3365   -0.1487    0.0192    0.4500    0.0000    0.0000  255.7380  256.5197    1.3013    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/203.tif"    0.6347   -0.1485    0.0192    0.7500    0.0000    0.0000  255.7065  256.5080    1.2882    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/204.tif"    0.9328   -0.1483    0.0192    1.0500    0.0000    0.0000  255.8446  256.5769    1.2460    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/205.tif"    1.2310   -0.1481    0.0192    1.3500    0.0000    0.0000  255.7467  256.5380    1.2825    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/206.tif"    1.5292   -0.1478    0.0192    1.6500    0.0000    0.0000  255.8054  256.5130    1.2765    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/207.tif"    1.8274   -0.1475    0.0192    1.9500    0.0000    0.0000  255.7963  256.6195    1.2937    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/208.tif"    2.1257   -0.1472    0.0192    2.2500    0.0000    0.0000  255.7944  256.5042    1.2897    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/209.tif"    2.4240   -0.1469    0.0192    2.5500    0.0000    0.0000  255.7607  256.6248    1.2894    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/210.tif"    2.7223   -0.1465    0.0192    2.8500    0.0000    0.0000  255.7392  256.5332    1.2702    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/211.tif"    3.0207   -0.1461    0.0191    3.1500    0.0000    0.0000  255.8485  256.5846    1.2530    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/212.tif"    3.3191   -0.1457    0.0191    3.4500    0.0000    0.0000  255.8116  256.5633    1.2465    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/213.tif"    3.6175   -0.1453    0.0190    3.7500    0.0000    0.0000  255.7800  256.5639    1.2542    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/214.tif"    3.9159   -0.1449    0.0189    4.0500    0.0000    0.0000  255.7816  256.5939    1.2349    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/215.tif"    4.2144   -0.1444    0.0188    4.3500    0.0000    0.0000  255.8052  256.5498    1.2471    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/216.tif"    4.5129   -0.1439    0.0187    4.6500    0.0000    0.0000  255.8159  256.5930    1.2131    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/217.tif"    4.8114   -0.1434    0.0186    4.9500    0.0000    0.0000  255.8037  256.5968    1.2233    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/218.tif"    5.1099   -0.1429    0.0185    5.2500    0.0000    0.0000  255.8126  256.5646    1.2278    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/219.tif"    5.4085   -0.1423    0.0184    5.5500    0.0000    0.0000  255.8428  256.5563    1.2378    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/220.tif"    5.7071   -0.1418    0.0182    5.8500    0.0000    0.0000  255.9100  256.6232    1.2178    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/221.tif"    6.0057   -0.1412    0.0181    6.1500    0.0000    0.0000  255.8113  256.5856    1.2004    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/222.tif"    6.3044   -0.1406    0.0179    6.4500    0.0000    0.0000  255.8519  256.6504    1.1766    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/223.tif"    6.6031   -0.1399    0.0177    6.7500    0.0000    0.0000  255.8092  256.6060    1.1539    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/224.tif"    6.9018   -0.1393    0.0176    7.0500    0.0000    0.0000  255.7823  256.6285    1.1493    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/225.tif"    7.2005   -0.1386    0.0174    7.3500    0.0000    0.0000  255.7982  256.6118    1.1679    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/226.tif"    7.4993   -0.1379    0.0172    7.6500    0.0000    0.0000  255.7938  256.6216    1.1733    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/227.tif"    7.7980   -0.1371    0.0169    7.9500    0.0000    0.0000  255.8383  256.6029    1.1833    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/228.tif"    8.0968   -0.1364    0.0167    8.2500    0.0000    0.0000  255.8217  256.6245    1.1811    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/229.tif"    8.3957   -0.1356    0.0165    8.5500    0.0000    0.0000  255.8477  256.6075    1.1888    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/230.tif"    8.6945   -0.1348    0.0162    8.8500    0.0000    0.0000  255.9117  256.5864    1.1907    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/231.tif"    8.9934   -0.1340    0.0160    9.1500    0.0000    0.0000  255.8325  256.6498    1.1833    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/232.tif"    9.2923   -0.1331    0.0157    9.4500    0.0000    0.0000  255.9005  256.6295    1.1987    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/233.tif"    9.5912   -0.1323    0.0154    9.7500    0.0000    0.0000  255.9095  256.6109    1.1934    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/234.tif"    9.8901   -0.1314    0.0151   10.0500    0.0000    0.0000  255.8720  256.6670    1.1837    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/235.tif"   10.1891   -0.1305    0.0148   10.3500    0.0000    0.0000  255.9184  256.6375    1.2045    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/236.tif"   10.4881   -0.1295    0.0145   10.6500    0.0000    0.0000  255.9329  256.6410    1.2160    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/237.tif"   10.7871   -0.1286    0.0141   10.9500    0.0000    0.0000  255.8970  256.5987    1.2275    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/238.tif"   11.0861   -0.1276    0.0138   11.2500    0.0000    0.0000  255.8681  256.6957    1.2375    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/239.tif"   11.3852   -0.1266    0.0134   11.5500    0.0000    0.0000  255.9314  256.5828    1.2424    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/240.tif"   11.6842   -0.1256    0.0130   11.8500    0.0000    0.0000  255.8826  256.6650    1.2587    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/241.tif"   11.9833   -0.1245    0.0126   12.1500    0.0000    0.0000  255.8731  256.6667    1.2511    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/242.tif"   12.2824   -0.1234    0.0122   12.4500    0.0000    0.0000  255.8670  256.6392    1.2495    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/243.tif"   12.5816   -0.1223    0.0118   12.7500    0.0000    0.0000  255.8548  256.5807    1.2467    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/244.tif"   12.8807   -0.1212    0.0114   13.0500    0.0000    0.0000  255.8496  256.7284    1.2495    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/245.tif"   13.1799   -0.1201    0.0110   13.3500    0.0000    0.0000  255.8694  256.6023    1.2416    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/246.tif"   13.4791   -0.1189    0.0105   13.6500    0.0000    0.0000  255.9083  256.6922    1.2377    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/247.tif"   13.7783   -0.1177    0.0100   13.9500    0.0000    0.0000  255.8590  256.6378    1.2078    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/248.tif"   14.0775   -0.1165    0.0096   14.2500    0.0000    0.0000  255.8808  256.6759    1.1991    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/249.tif"   14.3767   -0.1152    0.0091   14.5500    0.0000    0.0000  255.8791  256.6575    1.1816    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/250.tif"   14.6760   -0.1140    0.0086   14.8500    0.0000    0.0000  255.8901  256.6616    1.1584    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/251.tif"   14.9752   -0.1127    0.0081   15.1500    0.0000    0.0000  255.8611  256.6121    1.1478    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/252.tif"   15.2745   -0.1114    0.0075   15.4500    0.0000    0.0000  255.9573  256.6432    1.1247    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/253.tif"   15.5738   -0.1100    0.0070   15.7500    0.0000    0.0000  255.9272  256.6602    1.0992    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/254.tif"   15.8731   -0.1087    0.0064   16.0500    0.0000    0.0000  255.7080  256.6777    1.1065    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/255.tif"   16.1725   -0.1073    0.0058   16.3500    0.0000    0.0000  255.8383  256.6079    1.0136    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/256.tif"   16.4718   -0.1059    0.0052   16.6500    0.0000    0.0000  255.7555  256.6746    0.9974    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/257.tif"   16.7712   -0.1044    0.0046   16.9500    0.0000    0.0000  255.8148  256.6866    0.9393    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/258.tif"   17.0706   -0.1030    0.0040   17.2500    0.0000    0.0000  255.7890  256.6676    0.9187    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/259.tif"   17.3700   -0.1015    0.0034   17.5500    0.0000    0.0000  255.8025  256.7187    1.0284    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/260.tif"   17.6694   -0.1000    0.0027   17.8500    0.0000    0.0000  255.8400  256.7274    1.0720    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/261.tif"   17.9688   -0.0985    0.0021   18.1500    0.0000    0.0000  255.7653  256.7161    1.0489    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/262.tif"   18.2682   -0.0969    0.0014   18.4500    0.0000    0.0000  255.8718  256.6883    1.0918    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/263.tif"   18.5676   -0.0954    0.0007   18.7500    0.0000    0.0000  255.8698  256.6877    1.0344    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/264.tif"   18.8671   -0.0938   -0.0000   19.0500    0.0000    0.0000  255.8487  256.6942    1.0437    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/265.tif"   19.1666   -0.0921   -0.0007   19.3500    0.0000    0.0000  255.7897  256.6967    1.0296    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/266.tif"   19.4660   -0.0905   -0.0015   19.6500    0.0000    0.0000  255.7991  256.6508    1.0251    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/267.tif"   19.7655   -0.0888   -0.0022   19.9500    0.0000    0.0000  255.7720  256.7066    1.0303    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/268.tif"   20.0650   -0.0871   -0.0030   20.2500    0.0000    0.0000  255.7994  256.6711    1.0282    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/269.tif"   20.3645   -0.0854   -0.0038   20.5500    0.0000    0.0000  255.7534  256.6589    1.0270    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/270.tif"   20.6640   -0.0837   -0.0046   20.8500    0.0000    0.0000  255.7109  256.7263    0.9964    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/271.tif"   20.9636   -0.0819   -0.0054   21.1500    0.0000    0.0000  255.7194  256.6851    1.0652    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/272.tif"   21.2631   -0.0801   -0.0063   21.4500    0.0000    0.0000  255.8557  256.7227    1.0323    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/273.tif"   21.5626   -0.0783   -0.0071   21.7500    0.0000    0.0000  255.8423  256.6995    1.0031    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/274.tif"   21.8622   -0.0765   -0.0080   22.0500    0.0000    0.0000  255.8090  256.7242    1.0133    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/275.tif"   22.1617   -0.0746   -0.0089   22.3500    0.0000    0.0000  255.7663  256.6696    1.0227    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/276.tif"   22.4613   -0.0728   -0.0098   22.6500    0.0000    0.0000  255.7986  256.7772    1.0124    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/277.tif"   22.7609   -0.0709   -0.0107   22.9500    0.0000    0.0000  255.8347  256.6740    1.0240    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/278.tif"   23.0604   -0.0689   -0.0117   23.2500    0.0000    0.0000  255.7419  256.7591    0.9996    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/279.tif"   23.3600   -0.0670   -0.0126   23.5500    0.0000    0.0000  255.7565  256.7092    0.9873    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/280.tif"   23.6596   -0.0650   -0.0136   23.8500    0.0000    0.0000  255.7511  256.7059    0.9706    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/281.tif"   23.9592   -0.0630   -0.0146   24.1500    0.0000    0.0000  255.7581  256.6909    0.9664    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/282.tif"   24.2588   -0.0610   -0.0156   24.4500    0.0000    0.0000  255.7409  256.6978    0.9557    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/283.tif"   24.5584   -0.0590   -0.0166   24.7500    0.0000    0.0000  255.8076  256.7286    0.9457    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/284.tif"   24.8580   -0.0569   -0.0177   25.0500    0.0000    0.0000  255.7827  256.6742    0.9238    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/285.tif"   25.1576   -0.0548   -0.0187   25.3500    0.0000    0.0000  255.7769  256.7265    0.9506    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/286.tif"   25.4572   -0.0527   -0.0198   25.6500    0.0000    0.0000  255.7516  256.8166    0.9261    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/287.tif"   25.7568   -0.0506   -0.0209   25.9500    0.0000    0.0000  255.7758  256.6956    0.9244    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/288.tif"   26.0564   -0.0484   -0.0221   26.2500    0.0000    0.0000  255.8502  256.6775    0.9460    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/289.tif"   26.3560   -0.0463   -0.0232   26.5500    0.0000    0.0000  255.6714  256.7683    0.9069    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/290.tif"   26.6556   -0.0441   -0.0244   26.8500    0.0000    0.0000  255.7473  256.7351    0.9269    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/291.tif"   26.9552   -0.0418   -0.0256   27.1500    0.0000    0.0000  255.7196  256.7039    0.9227    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/292.tif"   27.2548   -0.0396   -0.0268   27.4500    0.0000    0.0000  255.7858  256.7419    0.9200    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/293.tif"   27.5544   -0.0373   -0.0280   27.7500    0.0000    0.0000  255.8212  256.6965    0.9328    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/294.tif"   27.8540   -0.0351   -0.0292   28.0500    0.0000    0.0000  255.6649  256.8034    0.8457    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/295.tif"   28.1536   -0.0328   -0.0305   28.3500    0.0000    0.0000  255.7366  256.7322    0.8891    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/296.tif"   28.4532   -0.0304   -0.0318   28.6500    0.0000    0.0000  255.7414  256.7252    0.9225    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/297.tif"   28.7528   -0.0281   -0.0331   28.9500    0.0000    0.0000  255.6782  256.7204    0.8901    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/298.tif"   29.0524   -0.0257   -0.0344   29.2500    0.0000    0.0000  255.8229  256.7340    0.9115    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/299.tif"   29.3520   -0.0233   -0.0358   29.5500    0.0000    0.0000  255.7369  256.7782    0.9180    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/300.tif"   29.6516   -0.0209   -0.0372   29.8500    0.0000    0.0000  255.7168  256.7343    0.9006    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/301.tif"   29.9512   -0.0185   -0.0385   30.1500    0.0000    0.0000  255.7225  256.7659    0.9089    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/302.tif"   30.2508   -0.0160   -0.0400   30.4500    0.0000    0.0000  255.7365  256.7250    0.9169    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/303.tif"   30.5503   -0.0136   -0.0414   30.7500    0.0000    0.0000  255.7131  256.7418    0.9055    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/304.tif"   30.8499   -0.0111   -0.0429   31.0500    0.0000    0.0000  255.6730  256.7026    0.8943    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/305.tif"   31.1495   -0.0086   -0.0443   31.3500    0.0000    0.0000  255.7480  256.7770    0.8968    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/306.tif"   31.4490   -0.0060   -0.0459   31.6500    0.0000    0.0000  255.6867  256.6958    0.8793    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/307.tif"   31.7486   -0.0035   -0.0474   31.9500    0.0000    0.0000  255.7464  256.7939    0.8379    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/308.tif"   32.0481   -0.0009   -0.0489   32.2500    0.0000    0.0000  255.6863  256.7403    0.8863    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/309.tif"   32.3476    0.0017   -0.0505   32.5500    0.0000    0.0000  255.6567  256.7437    0.8679    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/310.tif"   32.6471    0.0043   -0.0521   32.8500    0.0000    0.0000  255.6682  256.6846    0.8735    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/311.tif"   32.9467    0.0069   -0.0537   33.1500    0.0000    0.0000  255.7017  256.7279    0.8794    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/312.tif"   33.2462    0.0096   -0.0554   33.4500    0.0000    0.0000  255.6623  256.6942    0.8904    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/313.tif"   33.5456    0.0123   -0.0571   33.7500    0.0000    0.0000  255.6649  256.7721    0.8863    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/314.tif"   33.8451    0.0150   -0.0588   34.0500    0.0000    0.0000  255.6920  256.6711    0.8859    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/315.tif"   34.1446    0.0177   -0.0605   34.3500    0.0000    0.0000  255.6637  256.7486    0.9262    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/316.tif"   34.4441    0.0204   -0.0622   34.6500    0.0000    0.0000  255.6473  256.7762    0.9139    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/317.tif"   34.7435    0.0231   -0.0640   34.9500    0.0000    0.0000  255.6398  256.7209    0.8781    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/318.tif"   35.0429    0.0259   -0.0658   35.2500    0.0000    0.0000  255.6507  256.7222    0.8693    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/319.tif"   35.3423    0.0287   -0.0677   35.5500    0.0000    0.0000  255.6507  256.6956    0.8510    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/320.tif"   35.6417    0.0315   -0.0695   35.8500    0.0000    0.0000  255.6147  256.7380    0.8341    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/321.tif"   35.9411    0.0343   -0.0714   36.1500    0.0000    0.0000  255.5998  256.7126    0.8164    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/322.tif"   36.2405    0.0371   -0.0733   36.4500    0.0000    0.0000  255.5914  256.6706    0.8084    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/323.tif"   36.5399    0.0399   -0.0752   36.7500    0.0000    0.0000  255.6487  256.7406    0.8081    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/324.tif"   36.8392    0.0428   -0.0772   37.0500    0.0000    0.0000  255.6419  256.6992    0.7957    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/325.tif"   37.1385    0.0457   -0.0792   37.3500    0.0000    0.0000  255.6013  256.7131    0.7835    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/326.tif"   37.4378    0.0486   -0.0812   37.6500    0.0000    0.0000  255.5952  256.7136    0.7773    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/327.tif"   37.7371    0.0515   -0.0833   37.9500    0.0000    0.0000  255.6326  256.6782    0.7503    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/328.tif"   38.0364    0.0544   -0.0853   38.2500    0.0000    0.0000  255.5914  256.6945    0.7614    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/329.tif"   38.3357    0.0574   -0.0875   38.5500    0.0000    0.0000  255.6460  256.6874    0.7477    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/330.tif"   38.6349    0.0603   -0.0896   38.8500    0.0000    0.0000  255.6095  256.7809    0.7554    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/331.tif"   38.9341    0.0633   -0.0918   39.1500    0.0000    0.0000  255.5816  256.6897    0.7379    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/332.tif"   39.2333    0.0663   -0.0940   39.4500    0.0000    0.0000  255.6001  256.7003    0.7422    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/333.tif"   39.5325    0.0693   -0.0962   39.7500    0.0000    0.0000  255.5687  256.7476    0.7001    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/334.tif"   39.8316    0.0723   -0.0984   40.0500    0.0000    0.0000  255.5551  256.7520    0.7274    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/335.tif"   40.1308    0.0753   -0.1007   40.3500    0.0000    0.0000  255.5381  256.7129    0.7352    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/336.tif"   40.4299    0.0783   -0.1030   40.6500    0.0000    0.0000  255.5426  256.7020    0.7187    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/337.tif"   40.7290    0.0814   -0.1054   40.9500    0.0000    0.0000  255.5560  256.7365    0.7110    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/338.tif"   41.0280    0.0845   -0.1078   41.2500    0.0000    0.0000  255.5152  256.6668    0.7220    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/339.tif"   41.3271    0.0875   -0.1102   41.5500    0.0000    0.0000  255.5122  256.7073    0.7095    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/340.tif"   41.6261    0.0906   -0.1126   41.8500    0.0000    0.0000  255.5809  256.6621    0.7189    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/341.tif"   41.9251    0.0937   -0.1151   42.1500    0.0000    0.0000  255.5058  256.7164    0.7418    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/342.tif"   42.2240    0.0968   -0.1176   42.4500    0.0000    0.0000  255.4929  256.6804    0.7228    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/343.tif"   42.5230    0.1000   -0.1202   42.7500    0.0000    0.0000  255.5072  256.6585    0.7375    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/344.tif"   42.8219    0.1031   -0.1228   43.0500    0.0000    0.0000  255.4678  256.7180    0.7524    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/345.tif"   43.1207    0.1062   -0.1254   43.3500    0.0000    0.0000  255.4719  256.6527    0.7164    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/346.tif"   43.4196    0.1094   -0.1280   43.6500    0.0000    0.0000  255.4675  256.6783    0.7258    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/347.tif"   43.7184    0.1126   -0.1307   43.9500    0.0000    0.0000  255.4831  256.6524    0.7157    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/348.tif"   44.0172    0.1157   -0.1335   44.2500    0.0000    0.0000  255.4301  256.6783    0.6807    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/349.tif"   44.3160    0.1189   -0.1362   44.5500    0.0000    0.0000  255.4276  256.6346    0.6782    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/350.tif"   44.6147    0.1221   -0.1390   44.8500    0.0000    0.0000  255.4104  256.6748    0.6600    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/351.tif"   44.9134    0.1253   -0.1418   45.1500    0.0000    0.0000  255.4206  256.6461    0.6280    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/352.tif"   45.2121    0.1285   -0.1447   45.4500    0.0000    0.0000  255.4324  256.6744    0.6330    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/353.tif"   45.5108    0.1317   -0.1476   45.7500    0.0000    0.0000  255.4139  256.6437    0.6361    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/354.tif"   45.8094    0.1350   -0.1506   46.0500    0.0000    0.0000  255.3918  256.6189    0.6057    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/355.tif"   46.1079    0.1382   -0.1535   46.3500    0.0000    0.0000  255.3519  256.6173    0.5911    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/356.tif"   46.4065    0.1414   -0.1566   46.6500    0.0000    0.0000  255.3972  256.6686    0.6397    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/357.tif"   46.7050    0.1447   -0.1596   46.9500    0.0000    0.0000  255.3824  256.6411    0.5764    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/358.tif"   47.0035    0.1479   -0.1627   47.2500    0.0000    0.0000  255.3702  256.6582    0.5954    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/359.tif"   47.3019    0.1512   -0.1659   47.5500    0.0000    0.0000  255.3573  256.6211    0.5914    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/360.tif"   47.6003    0.1544   -0.1690   47.8500    0.0000    0.0000  255.3553  256.6128    0.5960    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/361.tif"   47.8987    0.1577   -0.1723   48.1500    0.0000    0.0000  255.3469  256.6388    0.5952    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/362.tif"   48.1970    0.1610   -0.1755   48.4500    0.0000    0.0000  255.3633  256.5988    0.5976    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/363.tif"   48.4953    0.1642   -0.1788   48.7500    0.0000    0.0000  255.3343  256.6248    0.6150    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/364.tif"   48.7936    0.1675   -0.1822   49.0500    0.0000    0.0000  255.3169  256.6313    0.6017    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/365.tif"   49.0918    0.1708   -0.1855   49.3500    0.0000    0.0000  255.2983  256.6295    0.6021    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/366.tif"   49.3900    0.1740   -0.1890   49.6500    0.0000    0.0000  255.3585  256.6057    0.6140    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/367.tif"   49.6881    0.1773   -0.1924   49.9500    0.0000    0.0000  255.3071  256.6263    0.5912    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/368.tif"   49.9862    0.1806   -0.1960   50.2500    0.0000    0.0000  255.3033  256.5682    0.5900    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/369.tif"   50.2843    0.1839   -0.1995   50.5500    0.0000    0.0000  255.2865  256.6341    0.5907    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/370.tif"   50.5823    0.1872   -0.2031   50.8500    0.0000    0.0000  255.3223  256.5924    0.6095    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/371.tif"   50.8803    0.1904   -0.2068   51.1500    0.0000    0.0000  255.3272  256.6602    0.6083    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/372.tif"   51.1782    0.1937   -0.2105   51.4500    0.0000    0.0000  255.2936  256.6293    0.5903    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/373.tif"   51.4761    0.1970   -0.2142   51.7500    0.0000    0.0000  255.3054  256.6232    0.6099    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/374.tif"   51.7739    0.2003   -0.2180   52.0500    0.0000    0.0000  255.3212  256.6448    0.5996    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/375.tif"   52.0718    0.2035   -0.2218   52.3500    0.0000    0.0000  255.3146  256.6448    0.5970    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/376.tif"   52.3695    0.2068   -0.2257   52.6500    0.0000    0.0000  255.3269  256.6558    0.6113    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/377.tif"   52.6672    0.2101   -0.2296   52.9500    0.0000    0.0000  255.3441  256.6497    0.5902    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/378.tif"   52.9649    0.2134   -0.2336   53.2500    0.0000    0.0000  255.3316  256.6501    0.5992    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/379.tif"   53.2625    0.2166   -0.2376   53.5500    0.0000    0.0000  255.3205  256.6710    0.5722    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+"dp-crot/380.tif"   53.5601    0.2199   -0.2417   53.8500    0.0000    0.0000  255.3635  256.6554    0.5909    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000 1   1
+endimagelist
+

@@ -1,0 +1,73 @@
+#=======================================================================
+# MakeRefFile
+#=======================================================================
+
+_diffrn_reflns_number                    22088
+_diffrn_reflns_theta_min                 0.07
+_diffrn_reflns_theta_max                 1.29
+_diffrn_reflns_limit_h_min               -10
+_diffrn_reflns_limit_h_max               10
+_diffrn_reflns_limit_k_min               -12
+_diffrn_reflns_limit_k_max               12
+_diffrn_reflns_limit_l_min               -38
+_diffrn_reflns_limit_l_max               38
+_diffrn_reflns_av_sunetI_over_netI       0.0321
+_diffrn_reflns_theta_full                1.25
+_diffrn_measured_fraction_theta_max      0.96
+_diffrn_measured_fraction_theta_full     0.98
+
+#=======================================================================
+# DatColl
+#=======================================================================
+
+_diffrn_reflns_reduction_process
+;
+data collection geometry: continuous rotation
+dstarmax:  1.800
+RC width:  0.00041
+mosaicity:  0.010
+tilt axis position:   -0.168
+reflection size:    7.000
+Virtual frame settings: number of merged frames:  9
+                        step between frames:      6
+                        intensity integration: integrate intensity on all frames
+;
+_cell_measurement_reflns_used         8953
+_cell_measurement_theta_min          0.066
+_cell_measurement_theta_max          1.365
+_cell_measurement_temperature            ?
+
+#=======================================================================
+# Refine
+#=======================================================================
+
+_exptl_crystal_F_000                               146.24
+_refine_ls_weighting_scheme                        sigma
+_refine_ls_weighting_details                       'w=1/(\s^2^(F)+0.01F^2^)'
+_refine_ls_structure_factor_coef                   F
+_reflns_threshold_expression                       'I>3\s(I)'
+_refine_ls_extinction_method                       'none'
+_refine_ls_number_constraints                      203
+_refine_ls_number_restraints                       0
+_reflns_number_total                               5932
+_reflns_number_gt                                  4912
+_refine_ls_R_factor_gt                             0.0690
+_refine_ls_wR_factor_gt                            0.0741
+_refine_ls_R_factor_all                            0.0743
+_refine_ls_wR_factor_all                           0.0748
+_refine_ls_wR_factor_ref                           0.0748
+_refine_ls_number_reflns                           5932
+_refine_ls_number_parameters                       65
+_refine_ls_goodness_of_fit_all                     2.5488
+_refine_ls_goodness_of_fit_ref                     2.5488
+_refine_ls_goodness_of_fit_gt                      2.7701
+_refine_ls_shift/su_max                            0.0396
+_refine_ls_shift/su_mean                           0.0322
+
+
+#=======================================================================
+# Fourier
+#=======================================================================
+
+_refine_diff_potential_max                         3.88
+_refine_diff_potential_min                         -4.13
